@@ -398,11 +398,12 @@
     if (!email) return;
     if (WAITLIST_ENDPOINT) {
       try {
-        await fetch(WAITLIST_ENDPOINT, {
+        const res = await fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, source: 'waitlist' }),
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         waitForm.style.display = 'none';
         waitOkText.textContent = "You're on the list — we'll be in touch soon.";
         waitOk.hidden = false;
