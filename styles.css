@@ -192,8 +192,16 @@ table.compare { width: 100%; border-collapse: collapse; background: #fff; min-wi
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
+  .nav-inner { position: relative; }
   .nav-links, .nav-cta .btn-ghost { display: none; }
   .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 66px; left: 0; right: 0; z-index: 40;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    background: #fff; padding: 10px 24px 16px;
+    border-bottom: 1px solid var(--slate-100); box-shadow: var(--shadow-sm);
+  }
+  .nav-links a { padding: 10px 0; }
   .pain-grid, .features, .steps, .pricing { grid-template-columns: 1fr; }
   .hero { padding: 52px 0 40px; }
   .section { padding: 60px 0; }
